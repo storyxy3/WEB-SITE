@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カラパレ図鑑 — Colorful Palette 商品图鉴（非公式）</title>
+<meta name="description" content="プロセカ官方商店・SEGA PLAZA 景品・アニメイト通販商品的纯收录型图鉴，三源合一。1600+ 件商品、BOX 特典与角色标注、按推出日期排序，支持类别/角色/团队筛选。非公式ファンメイドアーカイブ，无販売・購入機能。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="カラパレ図鑑 — Colorful Palette 商品图鉴（非公式）">
+<meta property="og:description" content="プロセカ官方商店 / SEGA PLAZA / アニメイト 三源合一商品档案库：按推出日期浏览，类别・角色・团队筛选，BOX 特典一覧。">
+<!-- TODO(部署): og:url 与 og:image 需换成最终域名下的绝对地址 -->
+<meta property="og:url" content="./">
+<meta property="og:image" content="../cp-catalog-resources/og-cover.png">
+<meta property="og:site_name" content="カラパレ図鑑">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e5c88">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫧</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- 顶栏：☰ + 图标/面包屑（每级可下拉切同级） + 搜索 -->
+<header class="topbar">
+  <button class="icon-btn" id="nav-toggle" aria-label="メニュー">☰</button>
+  <nav class="crumbs" id="crumbs" aria-label="パンくずリスト"></nav>
+  <div class="search">
+    <span aria-hidden="true">🔍</span>
+    <input id="q" type="text" placeholder="搜索商品名・角色（读音可）…">
+  </div>
+</header>
+<div class="crumb-menu" id="crumb-menu" hidden></div>
+<div class="scrim" id="scrim"></div>
+
+<!-- 侧边栏：层级导航树 -->
+<aside class="sidebar" id="sidebar">
+  <div class="side-brand">カラパレ図鑑<small>COLORFUL PALETTE COLLECTION</small></div>
+  <nav id="side-nav" aria-label="サイト内ナビゲーション"></nav>
+  <div class="side-foot">
+    非公式ファンメイドアーカイブ<br>
+    データ出典: Colorful Palette Store / SEGA PLAZA / アニメイト<br>
+    更新日 <span id="updated"></span>
+  </div>
+</aside>
+
+<!-- 主内容 -->
+<main class="main">
+  <!-- 导航主界面（路由 #/ 时显示） -->
+  <section class="home" id="home" hidden></section>
+
+  <div class="toolbar">
+    <label class="select-wrap">ユニット <select id="f-unit"><option value="">すべて</option></select></label>
+    <label class="select-wrap">キャラ <select id="f-char"><option value="">すべて</option></select></label>
+    <button class="chip js-reset" type="button">リセット</button>
+    <span class="result-count" id="count"></span>
+  </div>
+
+  <section class="grid-wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>該当する商品がありません 🫧 <button class="chip js-reset" type="button">条件リセット</button></div>
+    <div style="text-align:center;margin-top:30px">
+      <button class="chip" id="more" hidden>もっと見る</button>
+    </div>
+    <div class="sentinel" id="sentinel"></div>
+  </section>
+
+  <footer>
+    <div class="foot-gloss"></div>
+    非公式ファンメイドアーカイブ / 无販売・購入機能<br>
+    © Colorful Palette Collection Project
+  </footer>
+</main>
+
+<!-- 详情弹层（路径最后一级） -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-mask" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-body">
+      <div class="gallery">
+        <img id="m-img" src="" alt="">
+        <div class="gallery-nav">
+          <button id="m-prev-img">←</button>
+          <span id="m-img-idx"></span>
+          <button id="m-next-img">→</button>
+        </div>
+      </div>
+      <div class="modal-info">
+        <div class="card-meta" id="m-badges"></div>
+        <h2 id="m-title"></h2>
+        <div class="tokuten" id="m-tokuten" hidden></div>
+        <div class="char-tags" id="m-chars"></div>
+        <p class="code-line" id="m-release" hidden></p>
+        <p class="ext-links" id="m-links" hidden></p>
+      </div>
+    </div>
+    <div class="modal-pager">
+      <button id="m-prev">‹ 前の商品</button>
+      <button id="m-next">次の商品 ›</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script src="assets/feedback.js"></script>
+</body>
+</html>

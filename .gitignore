@@ -1,0 +1,22 @@
+# Local product image library (deployed separately)
+/img/
+/img-thumb/
+/img-sp/
+/img-sp-thumb/
+/img-an/
+/img-an-thumb/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+
+# Local previews and generated artifacts
+/draft-full.png
+/cards_fragment.html
+/data/*.bak*
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
