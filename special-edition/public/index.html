@@ -17,7 +17,8 @@
 
   <div class="shell">
     <nav class="tabs" aria-label="后台模块">
-      <button class="tab active" data-panel="categories">分类编排</button>
+      <button class="tab active" data-panel="products">商品分类</button>
+      <button class="tab" data-panel="categories">分类编排</button>
       <button class="tab" data-panel="reviews">审查报告</button>
       <button class="tab" data-panel="spec">系统规格</button>
     </nav>
@@ -27,21 +28,55 @@
         <article><span>商品</span><strong id="sum-products">—</strong></article>
         <article><span>分类</span><strong id="sum-categories">—</strong></article>
         <article><span>隐藏分类</span><strong id="sum-hidden">—</strong></article>
+        <article><span>人工分类</span><strong id="sum-overrides">—</strong></article>
         <article><span>待处理审查</span><strong id="sum-open">—</strong></article>
       </section>
 
-      <section class="panel active" id="panel-categories">
+      <section class="panel active" id="panel-products">
         <div class="panel-head">
           <div>
-            <p class="kicker">CATALOG ARRANGEMENT</p>
-            <h2>分类编排</h2>
-            <p>拖动整行，或使用右侧箭头调整顺序。隐藏分类只移除导航入口，不删除商品。</p>
-          </div>
-          <div class="actions">
-            <button class="button ghost" id="reset-categories">恢复数据顺序</button>
-            <button class="button primary" id="save-categories">保存编排</button>
+            <p class="kicker">PRODUCT MODULES</p>
+            <h2>商品分类</h2>
+            <p>每件商品都是一个可视化模块。修改下拉框会立即保存人工分类，随时可以恢复原分类。</p>
           </div>
         </div>
+        <div class="product-tools" role="search">
+          <label class="product-search">搜索<input id="product-q" type="search" placeholder="商品名或商品代码"></label>
+          <label>分类<select id="product-category"><option value="">全部分类</option></select></label>
+          <label>来源<select id="product-source">
+            <option value="">全部来源</option>
+            <option value="cp">CP Store</option>
+            <option value="sp">SEGA PLAZA</option>
+            <option value="an">animate</option>
+          </select></label>
+          <label class="manual-only"><input id="product-manual" type="checkbox">只看人工分类</label>
+          <strong id="product-result">—</strong>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <nav class="pagination" aria-label="商品分页">
+          <button class="button ghost" id="product-prev" type="button">← 上一页</button>
+          <span id="product-page">—</span>
+          <button class="button ghost" id="product-next" type="button">下一页 →</button>
+        </nav>
+      </section>
+
+      <section class="panel" id="panel-categories" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="kicker">CATEGORY TREE</p>
+            <h2>多级分类与汉化</h2>
+            <p>创建中文分类、设置上级，并直接修改原始分类的展示名称。日文原名始终保留。</p>
+          </div>
+          <div class="actions">
+            <button class="button ghost" id="reload-categories">放弃修改</button>
+            <button class="button primary" id="save-categories">保存分类树</button>
+          </div>
+        </div>
+        <form class="category-create" id="category-form">
+          <label>新分类名称<input name="label" maxlength="80" placeholder="例如：服装" required></label>
+          <label>上级分类<select name="parentId" id="new-category-parent"><option value="">顶级分类</option></select></label>
+          <button class="button primary" type="submit">创建分类</button>
+        </form>
         <div class="save-state" id="category-state" aria-live="polite">已与数据库同步</div>
         <ol class="category-list" id="category-list"></ol>
       </section>
@@ -94,4 +129,3 @@
   <script src="/admin/admin.js"></script>
 </body>
 </html>
-
