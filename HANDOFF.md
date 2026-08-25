@@ -291,3 +291,17 @@ DOM 读写正常，但 **所有事件（含 addEventListener 后手动 dispatchE
 3. 打磨候选：SP 的 プライズ/グッズ 区分若要恢复可走 labels 字段加回筛选；
    og-cover.png 还是旧版蓝白风，部署前重做；DESIGN.md 的 IA 章节已过时（第十轮合并后以 HANDOFF 为准）；
    merge-dups.mjs 若未来重跑全管线，需在 an-build.mjs 之后执行
+
+## 已完成（2026-08-25）— 特供版后台
+
+37. ✅ **资源与源码物理分离 + GitHub 双分支**：
+	- 商品图片和 OG/预览图移动到同级 `/mnt/z/cp-catalog-resources/`（约 803MB，不进 Git）
+	- 源码 `/mnt/z/cp-catalog/` 约 17MB；远端 `storyxy3/WEB-SITE`，特供分支 `special-edition`
+	- 前端 `RESOURCE_BASE` 统一把 JSON 中的逻辑图片路径映射到同级资源目录
+38. ✅ **i18n 商品分类补全**：`i18n-待填表.md` 已列出当前数据的全部 47 类，并与 `meta.json`/`products.json` 核对
+39. ✅ **特供版管理后台**：`special-edition/`（Node.js 22 标准库 + `node:sqlite`，零第三方运行依赖）
+	- 分类编排：47 类拖拽/上下移动/显隐/恢复默认/保存，前台通过可选 `/api/categories` 应用；静态站 API 404 时回退原排序
+	- 审查报告：创建、列表、状态更新、删除；SQLite 文件 `special-edition/data/admin.db` 已忽略
+	- Spec 中心：`special-edition/SPEC.md` 含功能规格、架构设计、数据库设计、API 接口设计、初始审查与验收标准
+	- 启动：`cd /mnt/z/cp-catalog && node special-edition/server.mjs` → 图鉴 `http://127.0.0.1:8780/`，后台 `/admin/`
+	- 自动化：`node --test special-edition/test.mjs`；覆盖分类保存/校验和审查报告 CRUD

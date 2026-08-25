@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图鉴管理后台 · 特供版</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">COLORFUL PALETTE CATALOG</span>
+      <h1>图鉴管理后台 <em>特供版</em></h1>
+    </div>
+    <a class="site-link" href="/" target="_blank">打开图鉴 ↗</a>
+  </header>
+
+  <div class="shell">
+    <nav class="tabs" aria-label="后台模块">
+      <button class="tab active" data-panel="categories">分类编排</button>
+      <button class="tab" data-panel="reviews">审查报告</button>
+      <button class="tab" data-panel="spec">系统规格</button>
+    </nav>
+
+    <main>
+      <section class="summary" aria-label="系统摘要">
+        <article><span>商品</span><strong id="sum-products">—</strong></article>
+        <article><span>分类</span><strong id="sum-categories">—</strong></article>
+        <article><span>隐藏分类</span><strong id="sum-hidden">—</strong></article>
+        <article><span>待处理审查</span><strong id="sum-open">—</strong></article>
+      </section>
+
+      <section class="panel active" id="panel-categories">
+        <div class="panel-head">
+          <div>
+            <p class="kicker">CATALOG ARRANGEMENT</p>
+            <h2>分类编排</h2>
+            <p>拖动整行，或使用右侧箭头调整顺序。隐藏分类只移除导航入口，不删除商品。</p>
+          </div>
+          <div class="actions">
+            <button class="button ghost" id="reset-categories">恢复数据顺序</button>
+            <button class="button primary" id="save-categories">保存编排</button>
+          </div>
+        </div>
+        <div class="save-state" id="category-state" aria-live="polite">已与数据库同步</div>
+        <ol class="category-list" id="category-list"></ol>
+      </section>
+
+      <section class="panel" id="panel-reviews" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="kicker">REVIEW REPORTS</p>
+            <h2>审查报告</h2>
+            <p>记录架构、数据库、接口、界面和数据审查发现。</p>
+          </div>
+        </div>
+
+        <form class="review-form" id="review-form">
+          <label class="wide">标题<input name="title" maxlength="120" required></label>
+          <label>模块<select name="module" required>
+            <option value="architecture">架构</option>
+            <option value="database">数据库</option>
+            <option value="api">API</option>
+            <option value="ui">界面</option>
+            <option value="data">数据</option>
+          </select></label>
+          <label>严重度<select name="severity" required>
+            <option value="info">信息</option>
+            <option value="low">低</option>
+            <option value="medium">中</option>
+            <option value="high">高</option>
+          </select></label>
+          <label class="wide">审查发现<textarea name="finding" maxlength="2000" required></textarea></label>
+          <label class="wide">整改建议<textarea name="recommendation" maxlength="2000"></textarea></label>
+          <button class="button primary" type="submit">新增报告</button>
+        </form>
+        <div class="review-list" id="review-list"></div>
+      </section>
+
+      <section class="panel" id="panel-spec" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="kicker">FUNCTIONAL SPECIFICATION</p>
+            <h2>系统规格</h2>
+            <p>功能规格、架构设计、数据库设计、API 接口设计与初始审查结论。</p>
+          </div>
+        </div>
+        <pre class="spec" id="spec-content">正在读取规格文档…</pre>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
+

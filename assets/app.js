@@ -66,11 +66,20 @@ function sortByRelease(list) {
 /* ---------- init ---------- */
 init();
 async function init() {
-	[meta, products] = await Promise.all([
+	let categoryConfig;
+	[meta, products, categoryConfig] = await Promise.all([
 		fetch("data/meta.json").then(r => r.json()),
 		fetch("data/products.json").then(r => r.json()),
+		fetch("/api/categories").then(r => r.ok ? r.json() : null).catch(() => null),
 	]);
-	cats = [...new Set(products.map(p => p.category))].sort((a, b) => a.localeCompare(b, "ja"));
+	const defaultCats = [...new Set(products.map(p => p.category))].sort((a, b) => a.localeCompare(b, "ja"));
+	const available = new Set(defaultCats);
+	cats = [];
+	for (const item of categoryConfig?.categories || []) {
+		if (!available.delete(item.name)) continue;
+		if (item.visible) cats.push(item.name);
+	}
+	cats.push(...available);   // 静态站无 API，或后端还没见过的新分类，沿用数据默认顺序
 	sortByRelease(products);
 	const qs = new URLSearchParams(location.search);
 	state.q = qs.get("q") || "";
